@@ -57,3 +57,17 @@ For a custom domain, connect it in Vercel, set `PIXMINT_SITE_URL` to the full HT
 The build replaces `publish/` each time. Keep edits in the source files. The bundled `dist/` pages still use the original preview domain for canonical links.
 
 See [START-HERE.md](START-HERE.md) for hosting instructions and optional AdSense configuration.
+
+## Test image downloads
+
+Build `publish/` first using the steps above. From the repository root, run these commands in a Python virtual environment.
+
+```sh
+python3 -m pip install playwright Pillow
+python3 -m playwright install chromium
+python3 tests/downloads.py
+```
+
+The test serves the build on localhost and exercises all 29 tools and four compression presets with default settings. It clicks on desktop and taps in Chromium's Pixel 5 emulation. It uses the bundled HEIC photo for HEIC to JPG and the Pixmint PNG for other tools.
+
+Each case checks button placement, downloads the file, decodes it with Pillow, and checks its format, extension, dimensions, and any selected KB limit. A failure produces a nonzero exit code. This checks the download flow, not the visual quality of each edit.

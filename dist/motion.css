@@ -149,3 +149,6 @@ dialog[open]{animation:appear .26s}
 }
 #result > div > button:hover { background: #eeebff; }
 #result :is(a,button):focus-visible { outline: 3px solid #25205e; outline-offset: 2px; }
+
+#edit #go[hidden] { display: none; }
+#edit #go, #result > a[download], #result > button { min-height: 52px; }

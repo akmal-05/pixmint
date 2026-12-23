@@ -17,7 +17,7 @@ let btn=tools.children[i]
 btn.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="#'+c+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="background:#'+b+'"><path d="'+d+'"/></svg>')})
 for(let j=data.length;j<tools.children.length;j++)tools.children[j].prepend(tools.children[0].querySelector('svg').cloneNode(true))
 mode.value=document.querySelector('main').dataset.tool
-function clearOutput(){version++;notice.textContent='';urls.forEach(u=>URL.revokeObjectURL(u));urls=[];result.replaceChildren();go.disabled=false}
+function clearOutput(){version++;notice.textContent='';urls.forEach(u=>URL.revokeObjectURL(u));urls=[];result.replaceChildren();go.hidden=false;go.disabled=false}
 function setup(){
 clearOutput()
 let i=+mode.value
@@ -115,11 +115,12 @@ function download(blob,name,label){
 go.onclick=async()=>{
  if(busy)return
  clearOutput();loading(true)
+ const createLabel=go.textContent
  const done=[]
  try{
  for(let j=0;j<files.length;j++){
  const f=files[j],row=document.createElement('div')
- notice.textContent='Processing '+(j+1)+' of '+files.length
+ go.textContent='Processing '+(j+1)+' of '+files.length
  result.append(row)
  let source
  try{
@@ -134,7 +135,9 @@ go.onclick=async()=>{
  }catch(e){row.textContent=f.name+(e.message==='limits'?' — Check dimensions (40 MP max) and file size limit (1 KB minimum).':' — Could not process. Try a different format or smaller file.')}
  finally{if(j)source?.close()}
  }
- notice.textContent=done.length+' of '+files.length+' ready'
+ if(!done.length) notice.textContent='No images ready. Check the details below.'
+ // Promote the completed export into the Create button's position.
+ if(done.length===1) result.prepend(result.querySelector('a[download]'))
  if(done.length>1){
  const zip=document.createElement('button');zip.textContent='Download all as ZIP'
  zip.onclick=async()=>{
@@ -150,7 +153,11 @@ go.onclick=async()=>{
  }
  result.prepend(zip)
  }
- }finally{loading(false)}
+ if(done.length){
+   go.hidden=true
+   result.firstElementChild.focus({preventScroll:true})
+ }
+ }finally{go.textContent=createLabel;loading(false)}
 }
 sample.onclick=async e=>{
  e.stopPropagation()
