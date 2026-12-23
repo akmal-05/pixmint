@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pixmint-image-studio.codedselfhoo-6506.chatgpt.site/sitemap.xml

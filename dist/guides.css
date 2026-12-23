@@ -1,0 +1,27 @@
+.guide{max-width:900px;margin:50px auto 64px;color:#20253b}
+.guide .eyebrow{font-weight:700;letter-spacing:.13em;color:#af3c1d;font-size:12px}
+.guide h2{margin:10px 0 25px;font-size:clamp(26px,3vw,37px);letter-spacing:-.045em}
+.guide h3{font-size:23px;margin:34px 0 14px;letter-spacing:-.7px}
+.guide ol{list-style:none;padding:0;counter-reset:step}
+.guide li,.guide p{font-size:16px;line-height:1.68;color:#444b61;margin:0 0 16px}
+.guide li{counter-increment:step;position:relative;padding:2px 0 6px 50px;min-height:36px}
+.guide li:before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;background:#ffe5d7;color:#a73616;font-weight:bold}
+.guide .worked,.guide .hint{padding:clamp(16px,3vw,30px);border-radius:21px;background:white;border:1px solid #e6e5ed;margin:24px 0}
+.guide .hint{background:#eeeffb;border:0}
+.guide .hint h3,.guide .worked h3{margin-top:0}
+.hint p,.guide details p{margin-bottom:0}
+.guide details{background:white;padding:18px 20px;border:1px solid #e4e3ec;border-radius:14px;margin:10px 0}
+.guide summary{font-weight:bold;cursor:pointer;line-height:1.45}
+.guide details p{margin-top:12px}
+.nextTools,#demoPair,.tagtest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nextTools{grid-template-columns:repeat(3,1fr)}
+.guide .nextTools a,.tagtest div{display:block;background:white;border:1px solid #e4e3ec;padding:18px;border-radius:14px;text-decoration:none;color:#292f49;font-size:16px}
+.nextTools a:hover{border-color:coral}
+.nextTools small,.tagtest b{display:block;margin-top:6px;font-weight:400}
+.tagtest b{font-weight:700;color:#b03b19;margin-bottom:10px}
+.guide figure{margin:0;min-width:0}
+.guide canvas{background:repeating-conic-gradient(#eeeef4 0 25%,#fafafd 0 50%) 0/18px 18px;width:100%;height:clamp(140px,22vw,245px);border-radius:12px;object-fit:contain}
+.guide figcaption{font-weight:700;margin-bottom:9px}
+.guide figure small{display:block;margin:9px 0;font-weight:600;font-variant-numeric:tabular-nums}
+#demoNote{display:block;margin-top:6px}
+@media(max-width:640px){.nextTools,.tagtest{grid-template-columns:1fr}.guide li{padding-left:41px}.guide figure small{font-size:12px}#demoPair{gap:8px}}

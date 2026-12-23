@@ -1,0 +1,40 @@
+.pmHeader{height:60px;position:sticky;top:0;z-index:1000;padding:0 22px 0 24px;gap:25px;background:white;color:#18181c;border:0;box-shadow:0 1px 0 #15162824,0 2px 8px #18182905}
+.pmHeader .brand{flex:none;font-size:26px;gap:7px;color:#14141b}
+.pmHeader .brand img{height:35px;width:35px}
+.pmNav,.pmGroup,.pmRight{display:flex;align-items:center;height:100%;gap:0}
+.pmNav{flex:1;min-width:0}
+.pmHeader a,.pmHeader button{display:flex;align-items:center;white-space:nowrap;color:inherit;letter-spacing:normal;text-decoration:none;transform:none}
+.pmHeader .brand{letter-spacing:-1.5px}
+.pmNav .pmQuick,.pmHeader .pmTrigger{padding:0 clamp(12px,1.64vw,26px);height:100%;font:700 14px Arial;letter-spacing:-.25px;text-transform:uppercase;gap:11px}
+.pmTrigger:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .18s}
+.pmTrigger[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.pmNav a:hover,.pmHeader .pmNav button:hover,.pmNav [aria-current],.pmTrigger[aria-expanded=true]{color:#df3927;transform:none}
+.pmRight{margin-left:auto;gap:14px}
+.pmRight .pmAction{border-radius:8px;padding:10px 13px;background:#e13b2a;color:white}
+.pmHeader .pmRight .pmAction:hover{color:white;background:#bf281a}
+.pmHeader .pmMore .pmTrigger{padding:0 0 0 24px}
+.pmMore .pmTrigger:after{display:none}
+.pmMore i{width:30px;height:30px;background:radial-gradient(circle,currentColor 1.9px,transparent 2.4px) 0 0/10px 10px}
+.pmPanel{display:grid;position:absolute;top:calc(100% + 13px);background:#fff;border-radius:12px;box-shadow:0 12px 50px #24234526,0 0 0 1px #2221;padding:28px 24px;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;animation:pmIn .15s ease-out}
+.pmPanel[hidden]{display:none}
+.pmGroup:has([aria-expanded=true]):before{content:'';position:absolute;top:100%;height:16px;left:0;right:0}
+.pmTrigger{position:relative}
+.pmTrigger[aria-expanded=true]:before{content:'';position:absolute;bottom:-15px;right:45%;width:13px;height:13px;transform:rotate(45deg);background:#fff;z-index:2}
+.pmAll .pmPanel{left:14px;right:14px;grid-template-columns:repeat(6,1fr);gap:16px 6px}
+.pmConvert,.pmMore{position:relative}
+.pmConvert .pmPanel{left:50%;transform:translateX(-50%);grid-template-columns:1fr 1fr;gap:22px}
+.pmMore .pmPanel{right:-8px;width:215px;padding:18px}
+.pmPanel strong{display:block;margin:5px 9px 11px;font:600 13px Arial;text-transform:uppercase;color:#727278}
+.pmPanel a,.pmPanel button{padding:8px 9px;gap:10px;font:600 13px Arial;letter-spacing:-.18px;border-radius:7px;min-height:36px}
+.pmPanel a:hover,.pmPanel button:hover{background:#f6f6fa}
+.pmPanel svg{width:20px;height:20px;padding:2px;stroke:white;stroke-width:2;fill:none;border-radius:3px;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pmHeader #pauseScene{width:100%;height:auto;border-radius:6px;border:0;justify-content:flex-start}
+#pauseScene:after{content:attr(aria-label)}
+#guide,#catalog,#tools,#edit{scroll-margin-top:80px}
+@keyframes pmIn{from{opacity:0;translate:0 -6px}}
+@media(max-width:1260px){.pmHeader{gap:15px;padding:0 16px}.pmHeader .pmQuick,.pmHeader .pmTrigger{padding:0 10px;font-size:13px}.pmAll .pmPanel{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1100px){.pmQuick:nth-child(3){display:none}}
+@media(max-width:955px){.pmHeader .pmQuick{display:none}.pmConvert .pmPanel{left:0;transform:none}}
+@media(max-width:730px){.pmConvert,.pmRight>:first-child{display:none!important}.pmHeader{height:56px;gap:10px}.pmAll .pmPanel{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px;left:7px;right:7px}.pmPanel a{white-space:normal;line-height:1.3}.pmHeader .pmMore .pmTrigger{padding-left:14px}.pmHeader .brand{font-size:22px}.pmHeader .brand img{width:31px;height:31px}}
+@media(max-width:510px){.pmRight{display:none}.pmAll{margin-left:auto}.pmHeader .pmTrigger{font-size:12px}.pmHeader{padding:0 12px}.pmPanel a{padding:7px 3px;font-size:12px;gap:6px}.pmPanel strong{margin-left:3px;font-size:12px}.pmMore i{transform:scale(.84)}}
+@media(max-width:355px){.pmAll .pmPanel{grid-template-columns:1fr}.pmHeader .pmTrigger{padding:0 3px;font-size:11px}.pmHeader .pmMore .pmTrigger{padding-left:6px}}
