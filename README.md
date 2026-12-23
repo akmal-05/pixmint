@@ -37,7 +37,17 @@ JavaScript handles image editing in the browser. Python generates the static pag
 | `settings.json`, `configure.py` | Domain, optional ad settings, and production build |
 | `verify.py` | Checks page metadata, navigation, and local links in the ad-free `dist/` site |
 
-## Build for deployment
+## Deploy to Vercel
+
+1. [Import this GitHub repository](https://vercel.com/new/import?s=https://github.com/akmal-05/pixmint) and keep the repository root as the project root.
+2. Select **Other** as the framework and leave build and output overrides off. [vercel.json](vercel.json) runs the Python generator and serves only `publish/`.
+3. Keep Vercel's system environment variables enabled and click **Deploy**. Check the homepage, `/resize-image/`, and `/sitemap.xml`.
+
+The default settings work without a custom domain. With the placeholder in `settings.json`, the build uses `VERCEL_PROJECT_PRODUCTION_URL` for canonical links and the sitemap, falling back to `VERCEL_URL`.
+
+For a custom domain, connect it in Vercel, set `PIXMINT_SITE_URL` to the full HTTPS origin without a path in Production and Preview, then redeploy. This overrides `settings.json`. Ads remain off by default.
+
+## Build manually for other hosts
 
 1. In `settings.json`, replace `https://example.com` with your HTTPS domain without a path. Leave `mode` set to `off` for an ad-free build.
 2. Run `python3 -X utf8 configure.py` from the repository root or use `Build-Windows.bat` on Windows.

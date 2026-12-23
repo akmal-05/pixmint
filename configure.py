@@ -5,12 +5,18 @@ from urllib.parse import urlsplit
 base_dir=Path(__file__).resolve().parent
 os.chdir(base_dir)
 cfg=json.loads(Path('settings.json').read_text(encoding='utf-8-sig'))
-site=cfg['site'].strip().rstrip('/').lower()
+site = os.getenv('PIXMINT_SITE_URL') or cfg['site']
+if site.strip().rstrip('/').lower() == 'https://example.com':
+    # Keep canonical links stable across Vercel preview deployments.
+    host = os.getenv('VERCEL_PROJECT_PRODUCTION_URL') or os.getenv('VERCEL_URL')
+    if host:
+        site = 'https://' + host
+site = site.strip().rstrip('/').lower()
 publisher=cfg['publisher'].strip().removeprefix('ca-')
 slot=cfg['slot'].strip()
 mode=cfg['mode']
 if not re.fullmatch(r'https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}',site) or urlsplit(site).hostname in ('example.com','www.example.com'):
- sys.exit('Enter your real HTTPS domain in settings.json, with no path.')
+ sys.exit('Enter your real HTTPS domain in PIXMINT_SITE_URL or settings.json, with no path.')
 if mode not in ('off','verify','live'):sys.exit('Use off, verify or live.')
 if mode!='off' and not re.fullmatch(r'pub-[0-9]{16}',publisher):sys.exit('Use the publisher ID from AdSense, e.g. pub- followed by 16 digits.')
 if mode=='live' and (not re.fullmatch(r'[0-9]+',slot) or cfg.get('approved') is not True or cfg.get('google_messages_published') is not True):
