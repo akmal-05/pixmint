@@ -1,0 +1,33 @@
+0|Why did my compressed photo grow?|A 70 KB web JPEG may already use stronger compression than your settings. Try a lower quality on the original and compare sizes. Keep the smaller original if its detail is better.
+1|How do I halve the pixel count?|Halving both sides leaves a quarter of the pixels. For roughly half the pixels, multiply the width by 0.707 with proportions locked. A 2000-pixel width becomes about 1414.
+2|Which format suits a screenshot?|Export the same chat screenshot as PNG and JPEG. Look around the smallest dark letters on white. Colored specks or ripples near edges are a reason to keep PNG.
+0|What if the form also demands exact dimensions?|Read the dimensions beside Download. If they decreased, return to the required dimensions and try the quality slider in Compress image. Reject any copy that fails either rule.
+3|Why does a print measure too large?|Check whether the print dialog is fitting the photo to a sheet. Specify the physical width and height yourself and measure a test copy before printing several.
+4|Can I send a Live Photo as one JPEG?|A JPEG holds a single frame. Check the expression in the exported still and keep the original pair if the movement or sound matters.
+1|Why is the subject missing from a wide crop?|A 1600 × 1200 photo cropped to 16:9 retains only 900 pixels of height. Move the vertical control to decide where those 300 pixels come from.
+6|How can I tell which turn to use?|Find a line of text. If its top points left, try 90 degrees clockwise. A 1200 × 800 landscape should then read 800 × 1200.
+9|Should a selfie be mirrored?|Read a badge in the photo. If it is backward, flip horizontally once. If it already reads correctly, check whether only the camera preview was mirrored.
+5|How much space does a frame add?|For a 1080-pixel square with a 24-pixel border on each edge, start at 1032 × 1032. Confirm the saved size before adding any further elements.
+9|Why do the corners turn white in a message?|Check the PNG on a dark background. If it looks right there, the messaging app may have flattened transparency. Try sending it as a file.
+9|How far from a corner is safe?|For a 400-pixel circle, keep essential lettering inside a centered 280-pixel square. The corners of that smaller square fall just inside the circle.
+5|How can I spot a disappearing credit?|Make a thumbnail at the intended display width. If the credit vanishes against clouds or shadows, change its color or position before increasing opacity.
+5|Why is my captioned picture taller?|At 1000 pixels wide, the caption strip adds 120 pixels. A 1000 × 600 source becomes 1000 × 720. Leave that space in the layout.
+6|Will a colored stamp survive grayscale?|Compare its outline to the surrounding paper. Red and green marks can become similar gray tones. Keep an original color copy for any record that relies on ink color.
+8|How can I avoid an orange cast on faces?|Use a neutral shirt as a reference. Lower the sepia strength until folds remain distinct and compare with an untreated version at the same zoom.
+8|Can inversion restore a film negative?|Inverting a scan can reveal the subject, but an orange film mask often leaves a blue cast. Use a dedicated negative workflow for archival color.
+7|Can blur hide a shipping label safely?|Check the address at full resolution. Even blurred shapes can expose recognizable text. Remove the entire label from the frame before sharing.
+6|Why did the sky turn flat white?|Compare the brightest cloud edges before and after the adjustment. Back off until the edges reappear. A completely white original has no detail to recover there.
+6|How do I keep faint handwriting?|Watch a light pencil stroke and a dark printed line together. Stop increasing contrast when the pencil fades or the printed line fills in.
+8|How can I tell when reds are too intense?|Zoom into a red flower. If separate petals become one area of flat color, reduce saturation until the fine boundaries return.
+8|Why does a gray logo barely change?|A neutral gray has little hue to rotate. Try a colored patch beside it to verify the effect, or use duotone to introduce new colors.
+7|Why can I still recognize a pixelated face?|A silhouette, uniform or background can reveal identity even with large blocks. Use a different photograph for sensitive situations.
+6|What causes a bright rim around letters?|Look at one dark character against paper at actual size. A pale line along its edge signals excessive sharpening. Lower the strength and compare again.
+2|Why did the original background stay visible?|The fill shows through transparent pixels only. A white wall in a portrait is opaque. Test with a logo that has a checkerboard around it.
+1|Will small images be enlarged?|With a 400-pixel limit, a 240 × 160 source stays 240 × 160. Separate undersized files before filling a uniform gallery.
+7|Why does the download still show my name?|The suggested filename uses part of the original name. Rename the copy and inspect visible text separately from embedded metadata.
+8|How do I control bands in a smooth sky?|Compare the sky and foreground at several level settings. Increase levels until the horizon stays recognizable without distracting stripes.
+8|Why does the result look flat on a phone?|Choose one very dark shade and one pale shade, then inspect a small copy. Similar brightness can hide features even when the hues differ.
+0|What if my signature breaks into dots?|Start from a tightly cropped original with dark ink. Inspect the thinnest curve in the finished JPEG at actual size before accepting it.
+0|What if my portal rejects exactly 50 KB?|For a strict less-than rule, enter 49 in the custom KB tool. Confirm that the portrait still meets the required pixel dimensions.
+6|Which detail should I check on a receipt?|Zoom in on the decimal point in the total and the smallest reference digit. If either vanishes, crop blank edges from the original before trying again.
+1|Can a 200 KB photo still slow down a gallery?|Twenty photos at the limit add up to 4 MB before other page assets. Use smaller thumbnails for the grid and reserve larger copies for the detail view.

@@ -15,12 +15,12 @@ def dropdown(key,label,body):
 def header(info,guide):
  conversion=dropdown('pmConvert','Convert image',columns([('Image formats',[2,5]),('Prepare for export',[0,1,24])]))
  alltools=dropdown('pmAll','All image tools',columns(categories))
- more=dropdown('pmMore','More options','<div><strong>Pixmint</strong><a href="/">Home</a>'+('<a href="#guide">Tool guide</a>' if guide else '')+('' if info else '<button onclick="document.getElementById(&quot;help&quot;).showModal()">How it works</button>')+''.join(f'<a href="/{s}/">{s.title()}</a>' for s in sections)+('' if info else '<button id="pauseScene" aria-label="Pause animation">Ⅱ</button>')+'</div>')
+ more=dropdown('pmMore','More options','<div><strong>Pixmint</strong><a href="/">Home</a><a href="/guides/">Photo guides</a>'+('<a href="#guide">Tool guide</a>' if guide else '')+('' if info else '<button onclick="document.getElementById(&quot;help&quot;).showModal()">How it works</button>')+''.join(f'<a href="/{s}/">{s.title()}</a>' for s in sections)+('' if info else '<button id="pauseScene" aria-label="Pause animation">Ⅱ</button>')+'</div>')
  right='<a href="/contact/">Help</a><a href="/" class="pmAction">Open tools</a>' if info else '''<button onclick="document.getElementById('help').showModal()">Help</button><button class="pmAction" onclick="document.getElementById('file').click()">Choose images</button>'''
  return f'''<nav class="pmNav" aria-label="Main navigation"><a class="pmQuick" href="/compress-image/">Compress image</a><a class="pmQuick" href="/resize-image/">Resize image</a><a class="pmQuick" href="/crop-image/">Crop image</a>{conversion}{alltools}<div class="pmRight">{right}</div>{more}</nav>'''
 for page in Path('dist').rglob('index.html'):
  doc=page.read_text()
- info=page.parent.name in sections
+ info='class="reading"' in doc
  doc=re.sub(r'<nav>.*?</nav></header>',lambda _:header(info,'id="guide"' in doc)+'</header>',doc,count=1,flags=re.S)
  doc=doc.replace('<header>','<link rel="stylesheet" href="/navbar.css"><script defer src="/navbar.js"></script><header class="pmHeader">')
  page.write_text(doc)

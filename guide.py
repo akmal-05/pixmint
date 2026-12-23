@@ -13,7 +13,7 @@ def buildguide(i):
  return f'''<article class="guide" id="guide"><small class="eyebrow">HOW TO USE PIXMINT</small><h2>{escape(heading)}</h2><ol>{steps}</ol>
  <section class="worked"><h3>Before and after</h3><p>{escape(example)}</p>{test}</section>
  <section class="hint"><h3>{escape(question) if i<6 else 'Getting the best result'}</h3><p>{escape(tip)}</p></section>
- <h3>Frequently asked questions</h3>{faq}<h3>Related tools</h3><div class="nextTools">{more}</div></article>'''
+ <h3>Frequently asked questions</h3>{faq}{extra_answer(i)}<h3>Related tools</h3><div class="nextTools">{more}</div></article>'''
 titles="""Compress photos to JPEG with adjustable quality
 Resize images by pixel width or height
 Image converter for JPG, PNG and WebP

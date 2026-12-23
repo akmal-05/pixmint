@@ -71,3 +71,13 @@ python3 tests/downloads.py
 The test serves the build on localhost and exercises all 29 tools and four compression presets with default settings. It clicks on desktop and taps in Chromium's Pixel 5 emulation. It uses the bundled HEIC photo for HEIC to JPG and the Pixmint PNG for other tools.
 
 Each case checks button placement, downloads the file, decodes it with Pillow, and checks its format, extension, dimensions, and any selected KB limit. A failure produces a nonzero exit code. This checks the download flow, not the visual quality of each edit.
+
+## Search and publication checks
+
+The Vercel build generates 49 pages. The original preview in `dist/` predates the guides. Use `publish/` for release testing. Edit `lessons.txt` for the ten articles and `checks.txt` for tool-specific questions. Each checks row follows the order of the tools in the generator and starts with the zero-based article index.
+
+1. Build with ads off and run `python3 verify.py publish`. Check the public homepage, `/guides/`, `/robots.txt` and `/sitemap.xml` in a signed-out browser. Confirm the support mailbox in `info.py` is monitored.
+2. Choose one primary domain in Vercel. Redirect aliases to it and set `PIXMINT_SITE_URL` to its HTTPS origin. Check that the sitemap lists the same host.
+3. In [Search Console](https://search.google.com/search-console), add a Domain property using the DNS TXT record Google provides. Alternatively add the exact HTTPS URL-prefix property, select HTML tag verification, and put only the tag's content value in the Vercel production variable `GOOGLE_SITE_VERIFICATION`. Redeploy, verify ownership and retain the tag.
+4. Submit `sitemap.xml` under Sitemaps. Inspect the homepage, a tool and a guide with URL Inspection. Check the live test and Google's selected canonical separately. A successful live test does not guarantee indexing.
+5. Review Page indexing and Core Web Vitals after Google collects data. Use [PageSpeed Insights](https://pagespeed.web.dev/) for lab diagnostics. Review privacy disclosures, consent settings and ad placements before activating ads.

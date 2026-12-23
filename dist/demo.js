@@ -41,10 +41,14 @@ async function renderExample(){
  display(demoB,bStats,edited,blob,type.toUpperCase())
  edited.close();source.close()
 }
+// Load the large HEIC decoder only when the example comes into view.
+function rootMarginForDemo(){
+ return document.querySelector('main').dataset.tool==='5' ? '0px' : '350px'
+}
 if(document.getElementById('demoPair')){
  const runDemo=()=>renderExample().catch(()=>{demoPair.hidden=true;demoNote.textContent='Preview unavailable here. Use the sample button above to try this tool.'})
  if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();runDemo()}},{rootMargin:'350px'})
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();runDemo()}},{rootMargin:rootMarginForDemo()})
  observer.observe(demoPair)
  }else runDemo()
 }

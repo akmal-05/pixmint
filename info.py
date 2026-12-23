@@ -35,12 +35,14 @@ content={
 ('Check your exported files','''<p>Keep a separate original. Compression can reduce sharpness or dimensions. Format conversion can discard transparency, motion, color information or metadata. Blurring and pixelation may leave sensitive details recognizable. Inspect the final copy before you publish or submit it.</p><p>Passport photo settings help with cropping and dimensions. An issuing authority may also have rules about lighting, background, head position and permitted edits. Check its current requirements before submitting a photo. Pixmint cannot guarantee acceptance.</p>'''),
 ('Availability and changes','''<p>Results depend on your browser, available memory and the file itself. We may update tools, change limits or retire features. Save your work before closing the tab because Pixmint cannot restore an unsaved session.</p><p>We will post revised terms here with an updated date. Nothing in these terms limits rights that cannot be waived under applicable law.</p>'''),
 ('Questions and rights concerns','''<p>Read our <a href="/privacy/">privacy policy</a> for details about data handling. To report a rights concern, <a href="/contact/">contact Pixmint</a> with the relevant page URL and a description of the issue. Please do not attach identity documents.</p>''')])}
-for slug,(name,title,desc,lead,items) in content.items():
+for slug,(name,title,desc,lead,items) in (content | reading_pages()).items():
  url=base+'/'+slug+'/'
  urls.append(url)
  doc=re.sub('<title>.*?</title>.*?content="[^"]+">',f'<title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}">',html)
  links=''.join(f'<a href="/{key}/" '+('aria-current="page"' if key==slug else '')+'>'+key.capitalize()+'</a>' for key in content)
+ if slug not in content:
+  links='<a href="/">All tools</a><a href="/guides/">Photo guides</a>'
  body=''.join(f'<section><h2>{heading}</h2>{copy}</section>' for heading,copy in items)
  updated='<small>Last updated <time datetime="2026-12-22">22 December 2026</time></small>' if slug in ('terms','privacy') else ''
- doc=doc[:doc.index('<nav>')]+f'''<nav><a href="/">All tools</a></nav></header><main class="reading"><nav class="subnav" aria-label="About Pixmint">{links}</nav><article><h1>{name}</h1>{updated}<p class="intro">{lead}</p>{body}<a class="back" href="/">Browse image tools →</a></article>'''+doc[doc.index('<footer>'):doc.index('</main>')]+'</main></html>'
+ doc=doc[:doc.index('<nav>')]+f'''<nav><a href="/">All tools</a></nav></header><main class="reading"><nav class="subnav" aria-label="Section navigation">{links}</nav><article><h1>{name}</h1>{updated}<p class="intro">{lead}</p>{body}<a class="back" href="/">Browse image tools →</a></article>'''+doc[doc.index('<footer>'):doc.index('</main>')]+'</main></html>'
  dest=Path('dist')/slug;dest.mkdir(exist_ok=True);(dest/'index.html').write_text(doc)

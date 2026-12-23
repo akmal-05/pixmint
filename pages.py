@@ -27,6 +27,7 @@ scene=Path('scene.html').read_text().replace('TREES',trees)
 html=html.replace('</style>','</style><link rel="stylesheet" href="/motion.css">').replace('<svg class=art',scene+'<div class="uploadBox"><svg class=art').replace('</button></section>','</button></div></section>',1)
 html=html.replace('<canvas id=pic></canvas>','<div class="toolrow"><strong>Preview</strong><div class="switch"><button id=raw>Original</button><button id=live aria-pressed="true">Edited</button></div></div><div id=board><canvas id=pic></canvas></div><div class="toolrow"><small id=measure></small><button id=zoomPic>Zoom in ＋</button></div>').replace('<div><select id=mode','<div class="controls"><div class="toolrow"><strong>Adjustments</strong><button id=resetEdit>↺ Reset</button></div><select id=mode').replace('<div id=settings>', '<div id=presets></div><div id=settings>').replace('<button id=go','<div class="toolrow" id=historyRow><button id=undoEdit>↶ Undo</button><button id=redoEdit>Redo ↷</button></div><button id=go')
 html=html.replace('<script src="/app.js"></script>', '<script src="/app.js"></script><script src="/motion.js"></script>').replace('<button onclick="privacy.showModal()">Privacy</button>', '<button onclick="privacy.showModal()">Privacy</button><button id=pauseScene aria-label="Pause animation" title="Pause animation">Ⅱ</button>')
+exec(Path('library.py').read_text())
 exec(Path('guide.py').read_text())
 urls=[]
 for i,row in enumerate(pages+[('','Image tools','','Free image tools for JPG, PNG, WebP and HEIC','Resize, compress and convert batches of photos, crop passport photos and download individual files or a ZIP.','What stays on my device?','Image decoding, editing and ZIP creation happen in this tab. Select up to 20 files at once, with a maximum of 25 MB per file and 100 MB per selection. Use smaller batches for high-resolution photos on mobile devices.')]):
@@ -50,7 +51,7 @@ for i,row in enumerate(pages+[('','Image tools','','Free image tools for JPG, PN
   doc=doc.replace('<style>', '<link rel="stylesheet" href="/guides.css"><style>').replace('</html>', '<script src="/demo.js"></script></html>')
   doc=doc.replace('href="#catalog">All tools','href="#guide">Guide</a><a href="#catalog">All tools')
   doc=doc.replace('<h2 id=catalog>',guide+'<h2 id=catalog>')
- else:doc=doc.replace('<footer>',f'<article><h2>{q}</h2><p>{a}</p></article><footer>')
+ else:doc=doc.replace('<footer>',f'<article><p><a href="/guides/">Explore practical photo guides →</a></p><h2>{q}</h2><p>{a}</p></article><footer>')
  doc=doc.replace('<footer>',ads+'<footer>').replace('<main>',f'<main data-tool="{tool}" data-kb="{kb}">')
  dest=Path('dist')/slug;dest.mkdir(exist_ok=True);(dest/'index.html').write_text(doc)
 exec(Path('info.py').read_text())

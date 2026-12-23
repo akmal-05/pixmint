@@ -35,7 +35,13 @@ with tempfile.TemporaryDirectory() as tmp:
  subprocess.run([sys.executable,'-X','utf8','pages.py'],cwd=root,env=env,check=True)
  out=root/'dist'
  files=list(out.rglob('index.html'))
- if len(files)!=38:sys.exit('Unexpected page count. Check the source files.')
+ if len(files)!=49:sys.exit('Unexpected page count. Check the source files.')
+ token = os.getenv('GOOGLE_SITE_VERIFICATION', '').strip()
+ if token:
+  if not re.fullmatch(r'[A-Za-z0-9_-]+', token):
+   sys.exit('Use only the Google Search Console verification token.')
+  home = out / 'index.html'
+  home.write_text(home.read_text(encoding='utf8').replace('<style>',f'<meta name="google-site-verification" content="{token}"><style>',1), encoding='utf8')
  units=0
  for file in files:
   text=file.read_text(encoding='utf8')
@@ -58,4 +64,4 @@ with tempfile.TemporaryDirectory() as tmp:
  if target.exists():shutil.rmtree(target)
  shutil.copytree(out,target)
  Path('.pixmint-generated').touch()
- print(f'{mode}: 38 pages built for {site}. {units} manual ad placements. Deploy only the contents of publish.')
+ print(f'{mode}: {len(files)} pages built for {site}. {units} manual ad placements. Deploy only the contents of publish.')

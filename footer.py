@@ -4,7 +4,7 @@ def footer_link(j):
  if j>=29:name='Compress to '+name.split(' to ')[1]
  return f'<li><a href="/{slug}/">{escape(name)}</a></li>'
 columns_html=''.join(f'<section><h2>{escape(category)}</h2><ul>'+''.join(footer_link(j) for j in ids)+'</ul></section>' for category,ids in categories)
-company_links=''.join(f'<a href="/{slug}/">{slug.title()}</a>' for slug in sections)
+company_links=''.join(f'<a href="/{slug}/">{slug.title()}</a>' for slug in sections+['guides'])
 footer=f'''<footer class="pmFooter">
 <div class="pmFootInner">
 <nav class="pmDirectory" aria-label="Image tools by category">{columns_html}</nav>
