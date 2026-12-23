@@ -108,3 +108,44 @@ dialog[open]{animation:appear .26s}
 .reading .subnav a{display:block;padding:10px 16px;border-radius:24px}
 .reading [aria-current]{background:var(--ink);color:white}
 @media(max-width:540px){.reading .subnav a{padding:9px 8px;font-size:13px}.brand img{width:32px;height:32px}.reading p,.reading li{font-size:16px}}
+
+/* Keep export actions separate from filenames and dimensions. */
+#result > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+#result a[download], #result > button, #result > div > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #5542bc;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+#result a[download]::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#result a[download]:hover, #result > button:hover { background: #402e99; }
+#result > div > button {
+  background: white;
+  border: 1px solid #cdc7ed;
+  color: #4936a7;
+  font-size: 14px;
+}
+#result > div > button:hover { background: #eeebff; }
+#result :is(a,button):focus-visible { outline: 3px solid #25205e; outline-offset: 2px; }
